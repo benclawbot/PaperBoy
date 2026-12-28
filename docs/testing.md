@@ -1,5 +1,14 @@
 # Validation report
 
+## Dispatch update — 30 September 2026
+
+- TypeScript validation and a production Worker build passed. New discovery, topic, image and persistence modules passed ESLint; existing UI/parser lint findings remain in the inherited code.
+- Extended `check:news` runs the actual API SQL against SQLite: normalized topic names, duplicate prevention, arbitrary categories, removing default/custom topics without reseeding, preserved bookmarks, resolved images, legacy initialization and account isolation.
+- Local D1 and browser: added Astronomy, automatically found working feeds from ScienceDaily, Nature, A&A and Astronomy Now, followed a suggestion, read the topic, reloaded it, removed it and confirmed the saved story remained.
+- Real TechCrunch Minecraft article: recovered the missing publisher image, downloaded 70,282 bytes as WebP, and verified its URL survived refresh. The Dots article also displayed its downloaded image in the browser preview. More stories revealed another 25 rows and started missing-image lookup.
+- Dispatch checked at desktop, 390px and 320px; magazine, condensed, topics and article dialogs, themes, source follow controls and viewport overflow. These are browser viewport checks, not physical-device tests.
+- Original validation below describes the previous layout and its earlier environment limits.
+
 ## Automated checks
 
 - TypeScript validation: `tsc --noEmit`.

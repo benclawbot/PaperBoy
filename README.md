@@ -2,17 +2,19 @@
 
 # PaperBoy
 
-A personal RSS magazine for AI, technology and crypto. Cinematic when you want to linger. Condensed when you want to catch up.
+A personal RSS newspaper for any topic you choose. Dispatch puts the lead, short reads and stories worth your time in editorial columns. Condensed offers a focused headline stream.
 
-**[Open PaperBoy on Sites](https://nocturne-news.benclawbot.chatgpt.site)** · Private, with ChatGPT sign-in
+**[Open PaperBoy on Sites](https://nocturne-news.benclawbot.chatgpt.site)** · Public app, with ChatGPT sign-in (each reading library remains private)
 
 ## Read your way
 
 | Magazine | Condensed |
 | --- | --- |
-| Split feature stories, generous typography and publisher photography. | A focused stream of headlines, source names and small thumbnails. |
+| A serif newspaper layout with a lead, briefs, a reading column and publisher photography. | A focused stream of headlines, source names and small thumbnails. |
 
-![Dark magazine layout](docs/images/magazine-dark.jpg)
+![Dispatch newspaper layout](docs/images/dispatch.png)
+
+![Automatic RSS suggestions for a new topic](docs/images/topics.png)
 
 ![Light condensed layout](docs/images/condensed-light.jpg)
 
@@ -24,10 +26,12 @@ A personal RSS magazine for AI, technology and crypto. Cinematic when you want t
 </details>
 
 - Dark and light themes; appearance and layout remembered on your device.
-- AI, Tech, Crypto and Saved views; interest-based or newest-first sorting.
+- Add and remove your own topics, starting with AI, Tech and Crypto; Saved, personalized and newest-first views.
+- Adding a topic automatically searches for matching RSS feeds and validates readable, recent content before suggesting sources to follow.
 - Twelve curated sources, seven followed initially, plus your own RSS and Atom feeds.
 - Website feed discovery, categories, pause controls and removal.
-- Publisher excerpts, original-story links, bookmarks and likes.
+- Publisher excerpts, original-story links, bookmarks and likes. Removing a topic unfollows its feeds and keeps saved stories.
+- More stories and article previews find missing publisher images, download them through the server, and retain their metadata across refreshes. Direct images have a server download fallback; publishers without accessible images keep a placeholder.
 - Recommendations that adapt to stories you open and like. Pause or reset learning at any time.
 - Responsive layouts, accessible controls, and loading, empty and error states.
 
@@ -51,7 +55,7 @@ Feeds refresh on opening and every ten minutes while the app is visible. A share
 
 | Layer | Implementation |
 | --- | --- |
-| Interface | React 19, TypeScript, Manrope, Space Mono, Lucide and accessible Radix primitives |
+| Interface | React 19, TypeScript, Fraunces, Manrope, Space Mono, Lucide and accessible Radix primitives |
 | Framework | Vinext and Vite, with Next-compatible App Router APIs |
 | Hosting | Sites, deployed as a Cloudflare Worker |
 | Storage | D1 SQLite; Drizzle schema and tracked SQL migrations |
@@ -74,6 +78,7 @@ The portable profile uses port 5173. Sites-managed workspaces use the supervised
 ```sh
 pnpm build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_past_killer_shrike.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_ordinary_nomad.sql
 ```
 
 Production authentication relies on Sites dispatch validating identity and stripping untrusted headers. Do not expose this app through an arbitrary server that trusts caller-supplied identity headers. The internal `terminal.local` development preview has an isolated preview identity; it is disabled in production builds.
@@ -86,9 +91,9 @@ pnpm exec tsc --noEmit
 pnpm build
 ```
 
-The news checks exercise the actual parser and ranking modules with original synthetic fixtures. See the [validation report](docs/testing.md) for browser and persistence coverage.
+The news checks exercise the parser, ranking, discovery, image downloads and authenticated API against SQLite. They verify topic persistence and removal, saved images, legacy initialization and account isolation. The SQLite check needs Node.js 22.13+; newer Node releases may print an experimental SQLite notice. See the [validation report](docs/testing.md) for browser and persistence coverage.
 
-Sites publishing uses its bundled workflow: build, commit and push the exact source state, package Worker output, save a version, and deploy privately. `.openai/hosting.json` identifies this Site and its logical D1 binding; it contains no credentials. Reuse this Site when publishing updates.
+Sites publishing uses its bundled workflow: build, commit and push the exact source state, package Worker output, save a version, and deploy to the selected audience. The portable public `.openai/hosting.json` preserves logical binding names; use your own Sites project identity for deployment, not the owner's live database.
 
 ## Project map
 

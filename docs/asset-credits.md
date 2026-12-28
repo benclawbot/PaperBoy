@@ -5,3 +5,5 @@
 - **Screenshots:** captures of the running development app, using verified publisher RSS responses in an isolated local cache. Article titles, excerpts and images remain publisher content.
 - **UI:** Lucide icons; Manrope and Space Mono fonts loaded from Google Fonts.
 - **News imagery:** supplied by the publishers in their feeds; full stories link to the original publisher. No full-article corpus or feed snapshots are included in this repository.
+
+- **Project House cover:** original generated editorial photograph of a printed newspaper next to a tablet at a city café; a conceptual illustration, not an actual app screenshot.

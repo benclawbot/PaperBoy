@@ -23,12 +23,14 @@ Direct publisher feeds are preferred over scraped aggregators. Reporting and pri
 
 1. Fetch on the server to avoid browser CORS restrictions. Validate public HTTPS destinations and redirects; enforce a ten-second timeout, four-hop redirect limit and two-megabyte response limit.
 2. Parse RSS, Atom or RDF. Reject malformed XML and DTD/entity declarations. Strip markup and scripts from excerpts.
-3. Extract original links, dates, authors and image metadata, including encoded Atom content. Missing dates stay missing; failed images receive source-labelled fallbacks.
+3. Extract original links, dates, authors and image metadata, including encoded Atom content. More stories and previews resolve missing Open Graph or Twitter images from the article page and download validated raster images through the server. Downloads enforce public HTTPS redirects, a ten-second deadline and a five-megabyte cap. Successful images use a one-day cache and persist their URLs across feed refreshes; unavailable images retain source-labelled fallbacks.
 4. Remove tracking parameters and repeated canonical URLs or normalized matching headlines. This is exact deduplication, not semantic event clustering.
 5. Exclude explicit sponsored, partner-content, advertorial and press-release categories, and coupon/promo-code titles. Unlabelled advertising may remain.
 6. Balance freshness and interests and limit concentration in the first fifteen stories. A feed’s assigned topic supplies the base category; AI headlines in technology feeds can receive an AI category.
 
 Website discovery follows published RSS/Atom link tags. PaperBoy does not scrape full articles or bypass subscriptions. Follow up to 35 feeds; each contributes at most 45 stories per refresh and the ranked edition is capped at 240.
+
+Topics are account-specific and editable, including the initial three. Up to 20 topic names are supported. Adding a topic searches Feedly's public feed directory, then checks candidate feeds for valid articles and rejects feeds whose dated content is older than 180 days. Up to five verified suggestions are shown; follow the sources you want. The topic name is sent to the directory; account identity and reading history are not. A failed search leaves the topic available for retry or a manual feed URL. Removing a topic unfollows its feeds and preserves saved story snapshots.
 
 ## Editorial limits
 
